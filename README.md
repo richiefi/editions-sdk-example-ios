@@ -18,6 +18,15 @@ Use tap to download an edition, cancel an ongoing download or open a downloaded 
 
 Each property has a default, so an app sets only what it changes.
 
+## Background downloads
+
+`Editions.backgroundEditionsDownloader` downloads editions in a background URL session. The transfer continues while the app is suspended or terminated. The example has the wiring that an app needs for it:
+
+- `AppDelegate` calls `Richie.shared.handleEventsForBackgroundURLSession(identifier:completionHandler:)` from `application(_:handleEventsForBackgroundURLSession:completionHandler:)`.
+- The app creates `Editions` in each launch, also when the system launches it in the background. `AppCoordinator` does this.
+
+The example does not start a background download. An app starts one with `backgroundEditionsDownloader.downloadEdition(_:)`.
+
 ## Building
 
 Open `EditionsSample.xcodeproj` and build.
