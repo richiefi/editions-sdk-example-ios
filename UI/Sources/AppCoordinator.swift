@@ -30,11 +30,49 @@ public class AppCoordinator {
                     analyticsListener: AnalyticsListenerImpl(),
                     tokenProvider: TokenProviderImpl()
                 )
+                editions.readerAppearance = Self.makeReaderAppearance()
                 self.window.rootViewController = EditionsViewController(editions: editions)
             } catch {
                 print("Error initializing Editions SDK: \(error)")
             }
         }
+    }
+
+    /// How the reader looks. Each property has a default, so an app sets only what it changes.
+    private static func makeReaderAppearance() -> EditionsReaderAppearance {
+        var appearance = EditionsReaderAppearance()
+
+        // How the page overview shows the sections of an issue:
+        // - .labeled (the default): the name of a section is above the page that starts it.
+        // - .grouped: each section starts a row, under its name.
+        // - .none: the overview shows no sections.
+        appearance.gridSectionLayout = .grouped
+
+        // The style of the section names in the page overview.
+        // A property of a style that the app does not set keeps the default of the SDK.
+        appearance.gridSectionHeaderStyle = EditionsTextStyle(
+            font: .systemFont(ofSize: 15, weight: .semibold),
+            kerning: 0.5,
+            uppercased: true
+        )
+
+        // true is the default. With false, the contents list has no section names and each article shows its kicker.
+        appearance.showsContentsSectionHeaders = true
+
+        // The style of the section names in the contents list.
+        appearance.contentsSectionHeaderStyle = EditionsTextStyle(
+            font: .systemFont(ofSize: 13, weight: .semibold),
+            color: .systemOrange,
+            uppercased: true
+        )
+
+        // The style of the article titles in the contents list.
+        appearance.contentsItemTitleStyle = EditionsTextStyle(
+            font: UIFont(name: "Georgia", size: 17),
+            lineHeight: 22
+        )
+
+        return appearance
     }
 }
 

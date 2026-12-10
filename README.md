@@ -8,6 +8,16 @@ The app initializes the SDK at launch, once initialization is done, it updates t
 
 Use tap to download an edition, cancel an ongoing download or open a downloaded edition. Use a long tap to delete a downloaded edition. 
 
+## Reader appearance
+
+`AppCoordinator.makeReaderAppearance()` shows how to change the look of the reader with `Editions.readerAppearance`:
+
+- `gridSectionLayout` selects how the page overview shows the sections of an issue: `.labeled` (the default), `.grouped` or `.none`.
+- `showsContentsSectionHeaders` shows or hides the section names in the contents list.
+- `gridSectionHeaderStyle`, `contentsSectionHeaderStyle` and `contentsItemTitleStyle` set the font, color, kerning, line height and letter case of those texts.
+
+Each property has a default, so an app sets only what it changes.
+
 ## Building
 
 Open `EditionsSample.xcodeproj` and build.
