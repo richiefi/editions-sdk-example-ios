@@ -371,7 +371,7 @@
 			repositoryURL = "https://github.com/richiefi/richiesdk-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 202610.67;
+				version = 202612.33;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

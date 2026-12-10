@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/richiefi/richiesdk-ios",
       "state" : {
-        "revision" : "a237a83aace39bb04444cac4e595cdbcc3b04380",
-        "version" : "202610.67.0"
+        "revision" : "cf9b9e2c6ff392a6b0c70b7c27e5620c44040f96",
+        "version" : "202612.33.0"
       }
     }
   ],
